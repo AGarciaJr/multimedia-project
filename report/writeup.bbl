@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{19}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -36,6 +36,39 @@
 \providecommand\natexlab[1]{#1}
 \providecommand\showeprint[2][]{arXiv:#2}
 
+\bibitem[Bernardo(1979)]%
+        {bernardo1979}
+\bibfield{author}{\bibinfo{person}{Jos{\'e}~M. Bernardo}.}
+  \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{Expected Information as Expected Utility}.
+\newblock \bibinfo{journal}{\emph{Annals of Statistics}} \bibinfo{volume}{7},
+  \bibinfo{number}{3} (\bibinfo{year}{1979}), \bibinfo{pages}{686--690}.
+\newblock
+
+
+\bibitem[Cover and Thomas(2006)]%
+        {cover2006}
+\bibfield{author}{\bibinfo{person}{Thomas~M. Cover} {and}
+  \bibinfo{person}{Joy~A. Thomas}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Elements of Information Theory}
+  (\bibinfo{edition}{2nd} ed.)}.
+\newblock \bibinfo{publisher}{Wiley}.
+\newblock
+
+
+\bibitem[Gao et~al\mbox{.}(2022)]%
+        {gao2022kuairec}
+\bibfield{author}{\bibinfo{person}{Chongming Gao}, \bibinfo{person}{Shijun Li},
+  \bibinfo{person}{Wenqiang Lei}, \bibinfo{person}{Jiawei Chen},
+  \bibinfo{person}{Biao Li}, \bibinfo{person}{Peng Jiang},
+  \bibinfo{person}{Xiangnan He}, \bibinfo{person}{Jiaxin Mao}, {and}
+  \bibinfo{person}{Tat-Seng Chua}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{KuaiRec}: A Fully-Observed Dataset and Insights
+  for Evaluating Recommender Systems}. In \bibinfo{booktitle}{\emph{Proc. ACM
+  CIKM}}. \bibinfo{pages}{540--550}.
+\newblock
+
+
 \bibitem[Guo et~al\mbox{.}(2017)]%
         {guo2017calibration}
 \bibfield{author}{\bibinfo{person}{Chuan Guo}, \bibinfo{person}{Geoff Pleiss},
@@ -57,12 +90,56 @@
 \newblock
 
 
+\bibitem[Herbster and Warmuth(1998)]%
+        {herbster1998}
+\bibfield{author}{\bibinfo{person}{Mark Herbster} {and}
+  \bibinfo{person}{Manfred~K. Warmuth}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{Tracking the Best Expert}.
+\newblock \bibinfo{journal}{\emph{Machine Learning}} \bibinfo{volume}{32},
+  \bibinfo{number}{2} (\bibinfo{year}{1998}), \bibinfo{pages}{151--178}.
+\newblock
+
+
+\bibitem[Huffman(1952)]%
+        {huffman1952}
+\bibfield{author}{\bibinfo{person}{David~A. Huffman}.}
+  \bibinfo{year}{1952}\natexlab{}.
+\newblock \showarticletitle{A Method for the Construction of Minimum-Redundancy
+  Codes}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the IRE}}
+  \bibinfo{volume}{40}, \bibinfo{number}{9} (\bibinfo{year}{1952}),
+  \bibinfo{pages}{1098--1101}.
+\newblock
+
+
 \bibitem[Kang and McAuley(2018)]%
         {kang2018sasrec}
 \bibfield{author}{\bibinfo{person}{Wang-Cheng Kang} {and}
   \bibinfo{person}{Julian McAuley}.} \bibinfo{year}{2018}\natexlab{}.
 \newblock \showarticletitle{Self-Attentive Sequential Recommendation}. In
   \bibinfo{booktitle}{\emph{Proc. IEEE ICDM}}. \bibinfo{pages}{197--206}.
+\newblock
+
+
+\bibitem[Kelly(1956)]%
+        {kelly1956}
+\bibfield{author}{\bibinfo{person}{John~L. Kelly}.}
+  \bibinfo{year}{1956}\natexlab{}.
+\newblock \showarticletitle{A New Interpretation of Information Rate}.
+\newblock \bibinfo{journal}{\emph{Bell System Technical Journal}}
+  \bibinfo{volume}{35}, \bibinfo{number}{4} (\bibinfo{year}{1956}),
+  \bibinfo{pages}{917--926}.
+\newblock
+
+
+\bibitem[Krichevsky and Trofimov(1981)]%
+        {kt1981}
+\bibfield{author}{\bibinfo{person}{Raphail~E. Krichevsky} {and}
+  \bibinfo{person}{Victor~K. Trofimov}.} \bibinfo{year}{1981}\natexlab{}.
+\newblock \showarticletitle{The Performance of Universal Encoding}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Information Theory}}
+  \bibinfo{volume}{27}, \bibinfo{number}{2} (\bibinfo{year}{1981}),
+  \bibinfo{pages}{199--207}.
 \newblock
 
 
@@ -77,6 +154,37 @@
 \newblock
 
 
+\bibitem[Li et~al\mbox{.}(2024)]%
+        {li2024dashlet}
+\bibfield{author}{\bibinfo{person}{Zhuqi Li}, \bibinfo{person}{Yaxiong Xie},
+  \bibinfo{person}{Ravi Netravali}, {and} \bibinfo{person}{Kyle Jamieson}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Dashlet: Taming Swipe Uncertainty for Robust Short
+  Video Streaming}. In \bibinfo{booktitle}{\emph{Proc. USENIX NSDI}}.
+\newblock
+
+
+\bibitem[Mao et~al\mbox{.}(2017)]%
+        {mao2017pensieve}
+\bibfield{author}{\bibinfo{person}{Hongzi Mao}, \bibinfo{person}{Ravi
+  Netravali}, {and} \bibinfo{person}{Mohammad Alizadeh}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Neural Adaptive Video Streaming with {Pensieve}}.
+  In \bibinfo{booktitle}{\emph{Proc. ACM SIGCOMM}}. \bibinfo{pages}{197--210}.
+\newblock
+
+
+\bibitem[Shannon(1948)]%
+        {shannon1948}
+\bibfield{author}{\bibinfo{person}{Claude~E. Shannon}.}
+  \bibinfo{year}{1948}\natexlab{}.
+\newblock \showarticletitle{A Mathematical Theory of Communication}.
+\newblock \bibinfo{journal}{\emph{Bell System Technical Journal}}
+  \bibinfo{volume}{27}, \bibinfo{number}{3} (\bibinfo{year}{1948}),
+  \bibinfo{pages}{379--423}.
+\newblock
+
+
 \bibitem[Sinha and Zoltners(1979)]%
         {sinha2008mckp}
 \bibfield{author}{\bibinfo{person}{Prabhakant Sinha} {and}
@@ -84,6 +192,39 @@
 \newblock \showarticletitle{The Multiple-Choice Knapsack Problem}.
 \newblock \bibinfo{journal}{\emph{Operations Research}} \bibinfo{volume}{27},
   \bibinfo{number}{3} (\bibinfo{year}{1979}), \bibinfo{pages}{503--515}.
+\newblock
+
+
+\bibitem[Somuyiwa et~al\mbox{.}(2018)]%
+        {somuyiwa2018rl}
+\bibfield{author}{\bibinfo{person}{Samuel~O. Somuyiwa}, \bibinfo{person}{Deniz
+  G{\"u}nd{\"u}z}, {and} \bibinfo{person}{Andr{\'a}s Gy{\"o}rgy}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Reinforcement Learning for Proactive Caching of
+  Contents with Different Demand Probabilities}. In
+  \bibinfo{booktitle}{\emph{Proc. Int. Symp. Wireless Communication Systems
+  (ISWCS)}}. \bibinfo{pages}{1--6}.
+\newblock
+
+
+\bibitem[Spiteri et~al\mbox{.}(2016)]%
+        {spiteri2016bola}
+\bibfield{author}{\bibinfo{person}{Kevin Spiteri}, \bibinfo{person}{Rahul
+  Urgaonkar}, {and} \bibinfo{person}{Ramesh~K. Sitaraman}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{{BOLA}: Near-Optimal Bitrate Adaptation for Online
+  Videos}. In \bibinfo{booktitle}{\emph{Proc. IEEE INFOCOM}}.
+\newblock
+
+
+\bibitem[Witten et~al\mbox{.}(1987)]%
+        {witten1987arithmetic}
+\bibfield{author}{\bibinfo{person}{Ian~H. Witten}, \bibinfo{person}{Radford~M.
+  Neal}, {and} \bibinfo{person}{John~G. Cleary}.}
+  \bibinfo{year}{1987}\natexlab{}.
+\newblock \showarticletitle{Arithmetic Coding for Data Compression}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{30},
+  \bibinfo{number}{6} (\bibinfo{year}{1987}), \bibinfo{pages}{520--540}.
 \newblock
 
 

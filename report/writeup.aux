@@ -2,52 +2,119 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{krishnan2016modeling}
+\citation{harper2015movielens,kang2018sasrec}
+\citation{yan2020puffer}
+\citation{krishnan2016modeling}
+\citation{somuyiwa2018rl}
+\citation{li2024dashlet}
+\citation{mao2017pensieve}
+\citation{spiteri2016bola}
+\citation{yan2020puffer}
+\@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{1}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Related Work}{1}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{1}{Background and Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Recommendation-driven prefetching.}{1}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bitrate adaptation.}{1}{section*.5}\protected@file@percent }
+\citation{shannon1948}
+\citation{huffman1952}
+\citation{witten1987arithmetic}
+\citation{kelly1956,cover2006}
+\citation{bernardo1979}
+\citation{kt1981}
+\citation{herbster1998}
+\citation{guo2017calibration}
+\citation{spiteri2016bola}
+\citation{kelly1956,cover2006}
+\@writefile{toc}{\contentsline {paragraph}{Coding, betting and scoring rules.}{2}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Calibration.}{2}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Model and Theory}{2}{section.3}\protected@file@percent }
+\newlabel{sec:theory}{{3}{2}{Model and Theory}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Model}{2}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:model}{{3.1}{2}{Model}{subsection.3.1}{}}
+\newlabel{eq:cost}{{1}{2}{Model}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}When proportional allocation is optimal}{2}{subsection.3.2}\protected@file@percent }
+\newlabel{thm:prop}{{3.1}{2}{}{theorem.3.1}{}}
+\newlabel{cor:kl}{{3.2}{2}{entropy bound and miscalibration}{theorem.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Startup floor: water-filling}{2}{subsection.3.3}\protected@file@percent }
+\newlabel{thm:wf}{{3.3}{2}{}{theorem.3.3}{}}
+\citation{kt1981,herbster1998}
+\citation{witten1987arithmetic}
 \citation{harper2015movielens}
 \citation{kang2018sasrec}
 \citation{guo2017calibration}
 \citation{yan2020puffer}
+\newlabel{prop:lin}{{3.4}{3}{linear costs}{theorem.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Pricing waste}{3}{subsection.3.4}\protected@file@percent }
+\newlabel{prop:waste}{{3.5}{3}{waste price}{theorem.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}From one decision to a session}{3}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}From theory to a real player}{3}{subsection.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Method}{3}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{4}{3}{Experimental Method}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Recommendation data and model}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Network Traces and bitrate ladder}{3}{subsection.4.2}\protected@file@percent }
 \citation{krishnan2016modeling}
 \citation{sinha2008mckp}
-\@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Related Work}{1}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Model and Theory}{1}{section.3}\protected@file@percent }
-\newlabel{sec:theory}{{3}{1}{Model and Theory}{section.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Method}{1}{section.4}\protected@file@percent }
-\newlabel{sec:method}{{4}{1}{Experimental Method}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Recommendation data and model}{1}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Network Traces and bitrate ladder}{1}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Player and Policies}{1}{subsection.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{2}{section.5}\protected@file@percent }
-\newlabel{sec:results}{{5}{2}{Results}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Is the next video predictable enough?}{2}{subsection.5.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Next-video prediction on MovieLens-1M: full ranking over 3{,}416 movies, 6{,}040 test clicks. HR@$K$ is the share of clicks whose next video is among the top $K$; NLL is the mean negative log-likelihood of the true next video.}}{2}{table.caption.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Player and Policies}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{4}{section.5}\protected@file@percent }
+\newlabel{sec:results}{{5}{4}{Results}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Is the next video predictable enough?}{4}{subsection.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Next-video prediction on MovieLens-1M: full ranking over 3{,}416 movies, 6{,}040 test clicks. HR@$K$ is the share of clicks whose next video is among the top $K$; NLL is the mean negative log-likelihood of the true next video.}}{4}{table.caption.8}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:rec}{{1}{2}{Next-video prediction on MovieLens-1M: full ranking over 3{,}416 movies, 6{,}040 test clicks. HR@$K$ is the share of clicks whose next video is among the top $K$; NLL is the mean negative log-likelihood of the true next video}{table.caption.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces (a) Share of test clicks whose next video is among the top $K$ candidates (observed), and the probability mass the model puts on those $K$ (predicted). (b) Reliability of the top-1 prediction: mean predicted probability against observed accuracy, by decile.}}{2}{figure.caption.4}\protected@file@percent }
-\newlabel{fig:pred}{{1}{2}{(a) Share of test clicks whose next video is among the top $K$ candidates (observed), and the probability mass the model puts on those $K$ (predicted). (b) Reliability of the top-1 prediction: mean predicted probability against observed accuracy, by decile}{figure.caption.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Which regime are real sessions in?}{2}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:regime}{{5.2}{2}{Which regime are real sessions in?}{subsection.5.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Startup throughput of Puffer streams (first chunk, log scale) against the throughput needed to fetch the lowest and the top rung within 1\nonbreakingspace s.}}{2}{figure.caption.5}\protected@file@percent }
-\newlabel{fig:net}{{2}{2}{Startup throughput of Puffer streams (first chunk, log scale) against the throughput needed to fetch the lowest and the top rung within 1~s}{figure.caption.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}The theory on real distributions}{2}{subsection.5.3}\protected@file@percent }
-\newlabel{sec:theory-real}{{5.3}{2}{The theory on real distributions}{subsection.5.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces (a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data.}}{3}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:theory}{{3}{3}{(a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data}{figure.caption.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Is it useful? QoE against waste}{3}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Does a learned policy help?}{3}{subsection.5.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces QoE loss (top) and late starts (bottom) against wasted bytes per click, for the open catalog (left) and slate click (right) settings. Each curve sweeps one policy family over its knob: $k$ for top-$k$, the budget cap for graded B, the waste price $\lambda $ for graded. The grey point is no prefetching; the oracle sits at zero on both axes. The x-axis is linear below 0.05\nonbreakingspace MB and logarithmic above.}}{4}{figure.caption.7}\protected@file@percent }
-\newlabel{fig:frontier}{{4}{4}{QoE loss (top) and late starts (bottom) against wasted bytes per click, for the open catalog (left) and slate click (right) settings. Each curve sweeps one policy family over its knob: $k$ for top-$k$, the budget cap for graded B, the waste price $\lambda $ for graded. The grey point is no prefetching; the oracle sits at zero on both axes. The x-axis is linear below 0.05~MB and logarithmic above}{figure.caption.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Matched waste: each family's frontier read at 0.2, 0.5 and 1.0\nonbreakingspace MB of waste per click (linear interpolation from the no-prefetch point). Each cell is QoE loss in bits / late starts. Lower is better.}}{4}{table.caption.8}\protected@file@percent }
-\newlabel{tab:matched}{{2}{4}{Matched waste: each family's frontier read at 0.2, 0.5 and 1.0~MB of waste per click (linear interpolation from the no-prefetch point). Each cell is QoE loss in bits / late starts. Lower is better}{table.caption.8}{}}
+\newlabel{tab:rec}{{1}{4}{Next-video prediction on MovieLens-1M: full ranking over 3{,}416 movies, 6{,}040 test clicks. HR@$K$ is the share of clicks whose next video is among the top $K$; NLL is the mean negative log-likelihood of the true next video}{table.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces (a) Share of test clicks whose next video is among the top $K$ candidates (observed), and the probability mass the model puts on those $K$ (predicted). (b) Reliability of the top-1 prediction: mean predicted probability against observed accuracy, by decile.}}{4}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:pred}{{1}{4}{(a) Share of test clicks whose next video is among the top $K$ candidates (observed), and the probability mass the model puts on those $K$ (predicted). (b) Reliability of the top-1 prediction: mean predicted probability against observed accuracy, by decile}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Which regime are real sessions in?}{4}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:regime}{{5.2}{4}{Which regime are real sessions in?}{subsection.5.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Startup throughput of Puffer streams (first chunk, log scale) against the throughput needed to fetch the lowest and the top rung within 1\nonbreakingspace s.}}{4}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:net}{{2}{4}{Startup throughput of Puffer streams (first chunk, log scale) against the throughput needed to fetch the lowest and the top rung within 1~s}{figure.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces (a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data.}}{5}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:theory}{{3}{5}{(a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}The theory on real distributions}{5}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:theory-real}{{5.3}{5}{The theory on real distributions}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Is it useful? QoE against waste}{5}{subsection.5.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces QoE loss (top) and late starts (bottom) against wasted bytes per click, for the open catalog (left) and slate click (right) settings. Each curve sweeps one policy family over its knob: $k$ for top-$k$, the budget cap for graded B, the waste price $\lambda $ for graded. The grey point is no prefetching; the oracle sits at zero on both axes. The x-axis is linear below 0.05\nonbreakingspace MB and logarithmic above.}}{6}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:frontier}{{4}{6}{QoE loss (top) and late starts (bottom) against wasted bytes per click, for the open catalog (left) and slate click (right) settings. Each curve sweeps one policy family over its knob: $k$ for top-$k$, the budget cap for graded B, the waste price $\lambda $ for graded. The grey point is no prefetching; the oracle sits at zero on both axes. The x-axis is linear below 0.05~MB and logarithmic above}{figure.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Matched waste: each family's frontier read at 0.2, 0.5 and 1.0\nonbreakingspace MB of waste per click (linear interpolation from the no-prefetch point). Each cell is QoE loss in bits / late starts. Lower is better.}}{6}{table.caption.13}\protected@file@percent }
+\newlabel{tab:matched}{{2}{6}{Matched waste: each family's frontier read at 0.2, 0.5 and 1.0~MB of waste per click (linear interpolation from the no-prefetch point). Each cell is QoE loss in bits / late starts. Lower is better}{table.caption.13}{}}
+\citation{gao2022kuairec}
 \bibstyle{ACM-Reference-Format}
 \bibdata{refs}
-\bibcite{guo2017calibration}{{1}{2017}{{Guo et~al\mbox  {.}}}{{}}}
-\bibcite{harper2015movielens}{{2}{2015}{{Harper and Konstan}}{{}}}
-\bibcite{kang2018sasrec}{{3}{2018}{{Kang and McAuley}}{{}}}
-\bibcite{krishnan2016modeling}{{4}{2016}{{Krishnan and Sitaraman}}{{}}}
-\bibcite{sinha2008mckp}{{5}{1979}{{Sinha and Zoltners}}{{}}}
-\bibcite{yan2020puffer}{{6}{2020}{{Yan et~al\mbox  {.}}}{{}}}
+\bibcite{bernardo1979}{{1}{1979}{{Bernardo}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Learned policy selection: QoE loss plus $0.1$ bits per wasted top-rung chunk on the held-out half of the clicks. Lower is better.}}{7}{table.caption.14}\protected@file@percent }
+\newlabel{tab:bandit}{{3}{7}{Learned policy selection: QoE loss plus $0.1$ bits per wasted top-rung chunk on the held-out half of the clicks. Lower is better}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Does a learned policy help?}{7}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:bandit}{{5.5}{7}{Does a learned policy help?}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{7}{section.6}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{7}{Discussion}{section.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Is recommendation-based encoding possible?}{7}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Is it useful?}{7}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the recommender should optimize.}{7}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{7}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Future work.}{7}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{7}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{7}{Conclusion}{section.7}{}}
+\bibcite{cover2006}{{2}{2006}{{Cover and Thomas}}{{}}}
+\bibcite{gao2022kuairec}{{3}{2022}{{Gao et~al\mbox  {.}}}{{}}}
+\bibcite{guo2017calibration}{{4}{2017}{{Guo et~al\mbox  {.}}}{{}}}
+\bibcite{harper2015movielens}{{5}{2015}{{Harper and Konstan}}{{}}}
+\bibcite{herbster1998}{{6}{1998}{{Herbster and Warmuth}}{{}}}
+\bibcite{huffman1952}{{7}{1952}{{Huffman}}{{}}}
+\bibcite{kang2018sasrec}{{8}{2018}{{Kang and McAuley}}{{}}}
+\bibcite{kelly1956}{{9}{1956}{{Kelly}}{{}}}
+\bibcite{kt1981}{{10}{1981}{{Krichevsky and Trofimov}}{{}}}
+\bibcite{krishnan2016modeling}{{11}{2016}{{Krishnan and Sitaraman}}{{}}}
+\bibcite{li2024dashlet}{{12}{2024}{{Li et~al\mbox  {.}}}{{}}}
+\bibcite{mao2017pensieve}{{13}{2017}{{Mao et~al\mbox  {.}}}{{}}}
+\bibcite{shannon1948}{{14}{1948}{{Shannon}}{{}}}
+\bibcite{sinha2008mckp}{{15}{1979}{{Sinha and Zoltners}}{{}}}
+\bibcite{somuyiwa2018rl}{{16}{2018}{{Somuyiwa et~al\mbox  {.}}}{{}}}
+\bibcite{spiteri2016bola}{{17}{2016}{{Spiteri et~al\mbox  {.}}}{{}}}
+\bibcite{witten1987arithmetic}{{18}{1987}{{Witten et~al\mbox  {.}}}{{}}}
+\bibcite{yan2020puffer}{{19}{2020}{{Yan et~al\mbox  {.}}}{{}}}
 \newlabel{tocindent-1}{0pt}
 \newlabel{tocindent0}{0pt}
 \newlabel{tocindent1}{4.185pt}
@@ -55,10 +122,6 @@
 \newlabel{tocindent3}{0pt}
 \newlabel{tocindent4}{0pt}
 \newlabel{tocindent5}{0pt}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Learned policy selection: QoE loss plus $0.1$ bits per wasted top-rung chunk on the held-out half of the clicks. Lower is better.}}{5}{table.caption.9}\protected@file@percent }
-\newlabel{tab:bandit}{{3}{5}{Learned policy selection: QoE loss plus $0.1$ bits per wasted top-rung chunk on the held-out half of the clicks. Lower is better}{table.caption.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{5}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{5}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{5}{section*.11}\protected@file@percent }
-\newlabel{TotPages}{{5}{5}{}{page.5}{}}
-\gdef \@abspage@last{5}
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.21}\protected@file@percent }
+\newlabel{TotPages}{{8}{8}{}{page.8}{}}
+\gdef \@abspage@last{8}

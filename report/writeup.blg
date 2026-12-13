@@ -12,53 +12,66 @@ Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Warning--empty address in cover2006
+Warning--empty publisher in gao2022kuairec
+Warning--empty address in gao2022kuairec
 Warning--empty publisher in guo2017calibration
 Warning--empty address in guo2017calibration
 Warning--empty publisher in kang2018sasrec
 Warning--empty address in kang2018sasrec
 Warning--no number and no volume in krishnan2016modeling
 Warning--page numbers missing in both pages and numpages fields in krishnan2016modeling
+Warning--empty publisher in li2024dashlet
+Warning--empty address in li2024dashlet
+Warning--page numbers missing in both pages and numpages fields in li2024dashlet
+Warning--empty publisher in mao2017pensieve
+Warning--empty address in mao2017pensieve
+Warning--empty publisher in somuyiwa2018rl
+Warning--empty address in somuyiwa2018rl
+Warning--empty publisher in spiteri2016bola
+Warning--empty address in spiteri2016bola
+Warning--page numbers missing in both pages and numpages fields in spiteri2016bola
 Warning--empty publisher in yan2020puffer
 Warning--empty address in yan2020puffer
-You've used 6 entries,
+You've used 19 entries,
             6056 wiz_defined-function locations,
-            1517 strings with 18774 characters,
-and the built_in function-call counts, 7703 in all, are:
-= -- 1012
-> -- 234
+            1590 strings with 20584 characters,
+and the built_in function-call counts, 22609 in all, are:
+= -- 3000
+> -- 637
 < -- 0
-+ -- 86
-- -- 92
-* -- 504
-:= -- 723
-add.period$ -- 30
-call.type$ -- 6
-change.case$ -- 44
-chr.to.int$ -- 6
-cite$ -- 14
-duplicate$ -- 678
-empty$ -- 475
-format.name$ -- 116
-if$ -- 1904
++ -- 224
+- -- 237
+* -- 1476
+:= -- 2091
+add.period$ -- 94
+call.type$ -- 19
+change.case$ -- 132
+chr.to.int$ -- 19
+cite$ -- 40
+duplicate$ -- 2056
+empty$ -- 1444
+format.name$ -- 297
+if$ -- 5657
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 27
-newline$ -- 84
-num.names$ -- 42
-pop$ -- 279
+missing$ -- 82
+newline$ -- 183
+num.names$ -- 133
+pop$ -- 833
 preamble$ -- 1
-purify$ -- 92
+purify$ -- 283
 quote$ -- 0
-skip$ -- 252
+skip$ -- 741
 stack$ -- 0
-substring$ -- 585
-swap$ -- 71
+substring$ -- 1749
+swap$ -- 208
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 138
-warning$ -- 8
-while$ -- 49
+type$ -- 415
+warning$ -- 21
+while$ -- 146
 width$ -- 0
-write$ -- 148
-(There were 8 warnings)
+write$ -- 388
+(There were 21 warnings)

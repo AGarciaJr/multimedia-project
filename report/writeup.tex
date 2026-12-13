@@ -1,6 +1,7 @@
 \documentclass[sigconf,nonacm]{acmart}
 \usepackage{booktabs}     % clean table rules
 \usepackage{amsmath}      % equations
+\DeclareMathOperator{\clip}{clip}
 \usepackage{subcaption}   % sub-figures
 \settopmatter{printacmref=false}                 % no ACM reference box
 \renewcommand\footnotetextcopyrightpermission[1]{} % no copyright footnote
@@ -17,15 +18,289 @@
 \author{Alejandro Garcia Jr}
 
 \begin{abstract}
+  Video platforms run a recommender that predicts what a viewer will watch next
+  and delivery system that decides what to prefetch, yet the two are usually 
+  joined by a binary rule:  prefetch the top-$k$ recommendations. We ask whether
+  recommendation probabilities can instead drive a  \emph{graded} decision, how
+  many bytes and which encoding rung to prefetch for every candidate, and whether
+  doing so is useful. We first show when this is possible in principle. Treating
+  prefetch allocation as a source-coding problem, allocating bytes in proportion
+  to probability is optimal exactly when delivery cost is logarithmic in bytes:
+  with a startup floor the optimum becomes water-filling, governed by one ratio
+  $\rho$ of startup bytes to prefetch budget; and a miscalibrated recommender 
+  pays its KL divergence in delivery cost. We then test usefulness with a trace-driven
+  simulation that pairs a calibrated next-video recommender trained on MovieLens-1M
+  with 29{,}323 real streams from the Puffer service and its 12-rung bitrate ladder.
+  Prediction is real but diffuse: in an open catalog the top 10 candidates contain the next video
+  26\% of the time. Two findings carry the result. First, network awareness
+  alone, prefetching only what the network cannot deliver in time, cuts wasted
+  bytes about $5\times$ at equal quality. Second, grading the rung by
+  probability lowers quality loss further and nearly eliminates late starts.
+  When the viewer picks from a 10-item slate, graded prefetching at 0.5~MB of
+  waste per click cuts late starts from 9.4\% to 0.5\% and quality loss from
+  0.83 to 0.27 bits, against 7.9\% and 0.69 bits for top-$k$ prefetching at the
+  same waste. In an open long-form catalog the gains are real but small, and a
+  learned policy selector does not beat the closed-form allocation.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
-\section{Background and Related Work}
+Short-video feeds, autoplay carousels and ``up next'' rows all start a new
+video seconds after the viewer decides. How that video starts, both how long
+it takes and at what bitrate, depends on how many of its bytes are already on
+the device. Platforms therefore prefetch, and they decide \emph{what} to
+prefetch with the same recommender that built the feed. The usual rule is
+binary: prefetch the whole first segment of the top-$k$ recommendations and
+nothing else~\cite{krishnan2016modeling}.
+
+That rule discards most of what the two systems know. The recommender gives a
+probability for every candidate, not just a ranking. The delivery system has
+more than one knob: it can prefetch more or fewer bytes, and it can fetch a
+cheap low-bitrate encoding of an unlikely video or an expensive high-bitrate
+encoding of a likely one. And the network often delivers the top quality in
+time without any help. This report asks two questions:
+\begin{enumerate}
+\item \textbf{Is it possible} to decide what to prefetch, and at which
+  bitrate, from recommendation probabilities in a principled way? That is, is
+  there a well-defined optimal map from recommender probabilities to delivery
+  resources?
+\item \textbf{Is it useful}? On real recommendation data and real network
+  traces, how much startup quality, how many late starts and how much wasted
+  bandwidth does such a map change compared with top-$k$ prefetching?
+\end{enumerate}
+We call the approach \emph{recommendation-based encoding} (RBE).
+
+The starting point is an analogy with source coding: an optimal code spends
+$-\log_2 p$ bits on a symbol of probability $p$, so a delivery system might
+spend bytes according to the recommender's confidence.
+Section~\ref{sec:theory} makes this analogy exact and shows where it breaks.
+Section~\ref{sec:method} builds a trace-driven simulator that pairs a
+calibrated recommender trained on MovieLens-1M
+sequences~\cite{harper2015movielens,kang2018sasrec} with 29{,}323 real streams
+and the bitrate ladder of the Puffer
+service~\cite{yan2020puffer}. Section~\ref{sec:results} answers both questions.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \emph{A model and its optimum.} We model recommendation-aware prefetch
+  as a convex allocation problem with cost tied to the starting bitrate, and
+  characterize its optimum. Proportional allocation is optimal for every
+  distribution if and only if the cost is logarithmic. With a startup floor
+  the optimum is water-filling, whose shape is set by one ratio $\rho$ of
+  startup bytes to prefetch budget. Linear costs such as startup delay make
+  top-$r$ exactly optimal, and pricing waste moves the allocation from
+  probabilities to odds.
+\item \emph{Information-theoretic bounds.} Under log cost, the minimum
+  expected cost is the entropy of the next choice, a miscalibrated
+  recommender pays exactly its KL divergence, and over a session the excess
+  delivery cost equals the recommender's log-loss regret.
+\item \emph{A trace-driven evaluation.} A rung-graded prefetch policy, the
+  discrete form of water-filling, is compared with top-$k$ on real data. Two
+  effects separate: network awareness cuts waste about $5\times$ at equal
+  quality, and grading the rung by probability nearly removes late starts when
+  viewers pick from a slate. In an open long-form catalog the gains are small,
+  and a learned policy selector does not beat the closed-form rule.
+\end{itemize}
+
+\section{Background and Related Work}\label{sec:related}
+
+\paragraph{Recommendation-driven prefetching.} Krishnan and Sitaraman model
+request patterns in video-on-demand services with a recommendation graph and
+prefetch the top recommended videos~\cite{krishnan2016modeling}. Somuyiwa et
+al.\ use reinforcement learning for proactive caching of contents with
+different demand probabilities and obtain threshold-type
+policies~\cite{somuyiwa2018rl}. Dashlet prefetches short videos under swipe
+uncertainty, using a model of when viewers swipe to decide how much of each
+upcoming video to buffer~\cite{li2024dashlet}. These works decide
+\emph{whether} or \emph{how much} to fetch. None ties the allocation to the
+recommender's full probability distribution, and none chooses the encoding
+rung per candidate, which is the decision we study.
+
+\paragraph{Bitrate adaptation.} Adaptive bitrate (ABR) algorithms choose the
+quality of each chunk during playback. Pensieve learns an ABR policy with
+reinforcement learning~\cite{mao2017pensieve}, and BOLA casts ABR as utility
+maximization with a logarithmic utility of
+bitrate~\cite{spiteri2016bola}. We adopt BOLA's log utility as our measure of
+startup quality. Puffer is a live-TV streaming service that has run
+randomized ABR experiments since 2019 and publishes its per-chunk logs
+daily~\cite{yan2020puffer}; we use its traces and its bitrate ladder. ABR
+starts once a video is playing; our problem is the moment before, when the
+video is not yet chosen.
+
+\paragraph{Coding, betting and scoring rules.} Shannon's source-coding
+theorem bounds expected code length below by the entropy of the
+source~\cite{shannon1948}. Huffman codes come within one bit of that
+bound~\cite{huffman1952}, and arithmetic coding with an adaptive model
+attains the log loss of the model~\cite{witten1987arithmetic}. For allocating
+a resource rather than code length, the closer analogue is Kelly betting,
+which splits wealth in proportion to probability and maximizes the expected
+log of wealth~\cite{kelly1956,cover2006}. Log loss is also the only local
+proper scoring rule for three or more outcomes~\cite{bernardo1979}; our
+Theorem~\ref{thm:prop} is the allocation counterpart of that result. Sequential
+prediction under log loss has known regret bounds, from the
+Krichevsky--Trofimov estimator~\cite{kt1981} to tracking a changing best
+expert~\cite{herbster1998}, which we use to reason about whole sessions.
+
+\paragraph{Calibration.} A model is calibrated when events it predicts with
+probability $p$ happen a fraction $p$ of the time. Temperature scaling, which
+divides log scores by a single fitted constant, is a simple and effective way
+to calibrate classifiers~\cite{guo2017calibration}; we use it for the
+recommender. Our results show why calibration, not just ranking quality,
+matters for delivery.
 
 \section{Model and Theory}\label{sec:theory}
+
+We first ask when the recommender probabilities can, in principle, decide how
+many bytes each candidate deserves. The answer comes from treating prefetch
+allocation as a source-coding problem.
+
+\subsection{Model}\label{sec:model}
+Consider one decision, while a viewer watches a video, the system has spare
+bandwidth to prepare for the next choice. There are $N$ candidates 
+$i = 1, \dots, N$. The next choice $J$ has true distribution $p$, and the 
+recommender reports an estimate $q$. Before the click the system prefetches
+$x_i \ge 0$ bytes of candidate $i$'s first segment, within a budget
+$\sum_i x_i \le B$. After the click the network can still fetch
+$a = R_{\text{click}}\,(d - \mathrm{RTT})$ bytes within the startup deadline
+$d$; we call $a$ the \emph{startup floor}. Let $X$ be the size of a first
+segment at the top rung, so prefetching more than $x_i = X - a$ is pointless.
+The cost of the chosen video is
+\begin{equation}
+  c(x_J) = \log_2 X - \log_2 \min(X,\; a + x_J),\label{eq:cost}
+\end{equation}
+the loss in log bitrate at which the first segment can start, relative to 
+the top rung. It is zero when the whole top-rung segment is available at the
+deadline and grows by one bit each time the available bytes halve. Log
+utility of bitrate is the standard choice in bitrate
+adaptation~\cite{spiteri2016bola}. The goal is to minimize the expected cost
+$\sum_i p_i\, c(x_i)$; the bytes wasted on videos not chosen are
+$\sum_i x_i - x_J$.
+
+\subsection{When proportional allocation is optimal}
+In source coding, a symbol of probability $p$ gets a codeword of
+$-\log_2 p$ bits, and in Kelly betting a gambler puts a fraction $p$ of the
+bankroll on an outcome of probability $p$~\cite{kelly1956,cover2006}. The
+prefetch analogue is to give each candidate bytes in proportion to its
+probability. The next result says exactly when that is right.
+
+\begin{theorem}\label{thm:prop}
+Let $N \ge 3$, $B > 0$, and let $c : (0, B] \to \mathbb{R}$ be differentiable
+and strictly convex. The allocation $x^\star = B\,p$ minimizes
+$\sum_i p_i\, c(x_i)$ subject to $\sum_i x_i = B$ for every interior $p$ if
+and only if $c(x) = -k \log x + m$ for some $k > 0$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+($\Leftarrow$) Write $x = B\,b$ with $b$ a distribution. Then
+$\sum_i p_i\, c(B b_i) = k\,[H(p) + D(p\,\|\,b)] - k \log B + m$, which is
+minimized at $b = p$ by Gibbs' inequality. ($\Rightarrow$) The KKT conditions
+at the interior point $Bp$ give $p_i\, c'(Bp_i) = -\nu$ for all $i$, so
+$g(s) = s\, c'(Bs)$ takes the same value at any two coordinates of any $p$.
+Choosing $p$ with $p_1 = s$, $p_2 = t$ and the remaining mass spread over the
+other $N - 2 \ge 1$ coordinates shows that $g$ is constant on
+$(0, \tfrac12)$, and a second choice extends this to $(0, 1)$. Hence
+$c'(x) = -k/x$.
+\end{proof}
+
+The analogy with source coding is therefore exact in one direction: under
+log cost, and only under log cost, likely videos should get bytes in
+proportion to their probability. It also gives a lower bound on delivery
+cost and an exact price for a miscalibrated recommender.
+
+\begin{corollary}[entropy bound and miscalibration]\label{cor:kl}
+With $a = 0$ and no cap binding, any allocation $x = B\,b$ has expected cost
+\[
+  \sum_i p_i\, c(x_i) = H(p) + \log_2 \frac{X}{B} + D(p\,\|\,b).
+\]
+The minimum, $H(p) + \log_2(X/B)$, is reached at $b = p$, and running the
+proportional rule on a recommender's estimate $q$ costs exactly
+$D(p\,\|\,q)$ bits more.
+\end{corollary}
+
+Minimizing the recommender's cross-entropy is thus the same as minimizing
+delivery cost: calibration, not only ranking, is what the delivery system
+consumes. Section~\ref{sec:theory-real} measures this on real data.
+
+\subsection{Startup floor: water-filling}
+The bound above assumes that a video with nothing prefetched cannot start at
+all. In reality the network delivers $a$ bytes after the click, which changes
+the optimal allocation.
+
+\begin{theorem}\label{thm:wf}
+With cost~\eqref{eq:cost} and $B < N(X - a)$, the optimal allocation is
+\[
+  x_i^\star = \clip\!\left(\frac{p_i}{\nu} - a,\; 0,\; X - a\right),
+\]
+where $\nu > 0$ is the unique solution of $\sum_i x_i^\star = B$.
+\end{theorem}
+
+The proof is the KKT system of a separable convex program. This is
+water-filling: each candidate is filled up to a common level $p_i/\nu$, minus
+the floor the network already provides. Candidates with $p_i/\nu \le a$ get
+nothing, so the set of prefetched videos is always a top set in recommender
+order. The behaviour is governed by one ratio, $\rho = a/B$, of the startup
+floor to the prefetch budget. As $\rho \to 0$ the solution tends to $B\,p$
+(Theorem~\ref{thm:prop}). As $\rho$ grows it fills the most likely video to
+its cap, then the next, which is top-$r$ prefetching. If $a$ and $B$ come
+from the same link, $\rho \approx d / T_{\text{slack}}$: the startup deadline
+over the time available to prefetch.
+
+\begin{proposition}[linear costs]\label{prop:lin}
+If the cost is linear in missing bytes, such as the startup delay
+$(S - x)^+ / R$, or a step, such as a cache miss $\mathbb{1}[x < S]$, then
+greedy top-$r$ is optimal, and the minimum miss rate is $1 - P_r$, where
+$P_r$ is the probability mass of the top $r$ candidates.
+\end{proposition}
+
+Hit rate and startup delay are therefore metrics on which top-$r$ prefetching
+must win. The case for a graded allocation rests on bitrate-type costs and on
+the price of waste.
+
+\subsection{Pricing waste}
+Every byte spent on a video that is not chosen costs data, server load and
+battery. Adding a price $\lambda$ per wasted byte gives the following.
+
+\begin{proposition}[waste price]\label{prop:waste}
+Adding $\lambda \sum_i (1 - p_i)\, x_i$ to the objective, with cost in nats,
+gives
+\[
+  x_i^\star = \clip\!\left(\frac{p_i}{\nu + \lambda(1 - p_i)} - a,\; 0,\; X - a\right),
+  \qquad \nu \ge 0.
+\]
+With a slack budget ($\nu = 0$) and $a = 0$,
+$x_i^\star = p_i / (\lambda (1 - p_i))$.
+\end{proposition}
+
+With a waste price, bytes follow the \emph{odds} $p_i/(1 - p_i)$ of each
+video, and a flat prediction leaves budget unspent rather than spreading it
+thin. Section~\ref{sec:regime} shows that real budgets rarely bind, which
+makes this the relevant form of the policy in practice.
+
+\subsection{From one decision to a session}
+Over decisions $t = 1, \dots, T$ with viewing history $F_t$, applying
+Corollary~\ref{cor:kl} at each step gives
+\[
+  \mathbb{E} \sum_t c_t \;\ge\; \sum_t H(J_t \mid F_t)
+  - \sum_t \mathbb{E} \log_2 \frac{B_t}{X},
+\]
+the delivery analogue of an entropy rate. For a policy that sets
+$b_t = q_t$, the excess over the oracle on every sample path is
+$\sum_t \log_2 \bigl(p_t(J_t) / q_t(J_t)\bigr)$, the predictor's log-loss
+regret. Tracking changing watch probabilities is therefore an online
+prediction problem with known optimal rates~\cite{kt1981,herbster1998}, the
+same structure as adaptive arithmetic coding~\cite{witten1987arithmetic},
+and it does not need reinforcement learning. Section~\ref{sec:bandit} tests
+this claim empirically.
+
+\subsection{From theory to a real player}
+Real players cannot prefetch an arbitrary number of bytes: a first segment
+is encoded at a few fixed rungs, and a whole chunk is fetched at one rung or
+not at all. On a ladder, the value of prefetching rung $k$ of candidate $i$
+is a concave staircase in bytes, and greedily buying the upgrade with the
+best value per byte is the discrete counterpart of
+Theorem~\ref{thm:wf} and Proposition~\ref{prop:waste}. That greedy policy,
+described in Section~\ref{sec:method}, is the one we evaluate on real data.
 
 \section{Experimental Method}\label{sec:method}
 
@@ -73,12 +348,12 @@ the delivery rate of its first chunk as the startup throughput $R_{\text{click}}
 (median 44~Mbps, but 0.37~Mbps at the 10th percentile), the median chunk size divided by the
 2.002~s chunk duration as its playback rate $r_{\text{play}}$, and its median minimum RTT (49~ms overall).
 
-\textbf{Ladder}\\
+\noindent \textbf{Ladder}\\
 Puffer encodes every chunk at 12 rungs. For each rung we take the median chunk size, from 240p
 (40~KB per chunk, 0.16~Mbps) to 1080p (914~KB, 3.65~Mbps). The top-rung chunk size $X = 914$~KB is the unit
 in which we express budgets and waste.
 
-\textbf{Pairing}\\
+\noindent \textbf{Pairing}\\
 Each test click is paired with a stream drawn at random. The prefetch budget is the spare throughput
 over the time left before the click,
 \begin{equation}
@@ -358,8 +633,7 @@ prefetching is concentrated in the clicks it can affect: slow or unreliable
 startups, and choices among a small, visible set of items. That matches
 feeds, carousels and autoplay rows better than open-ended long-form browsing.
 
-
-\subsection{Does a learned policy help?}
+\subsection{Does a learned policy help?}\label{sec:bandit}
 
 The graded policy is a fixed rule. A natural alternative is to learn, from
 experience, which prefetch policy to use for each click. We test this with a
@@ -407,9 +681,64 @@ noise. A richer learner could do better, but the result supports the main
 message: once the recommender is calibrated, the allocation itself does not
 need to be learned.
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 
-\section{Conclusion}
+\paragraph{Is recommendation-based encoding possible?} Yes. There is a
+well-defined optimal map from recommender probabilities to delivery
+resources, and its form is known: proportional under log cost, water-filling
+with a startup floor, odds-based with a waste price, and top-$r$ for linear
+metrics such as delay or hit rate. From the delivery system's point of view
+the recommender's job is to be calibrated, because miscalibration is paid in
+delivery cost at the rate of the KL divergence.
+
+\paragraph{Is it useful?} It depends on two things: how uncertain the next
+choice is, and how good the network is at startup. Where the viewer picks
+from a short slate, with about 3 bits of uncertainty, graded prefetching
+nearly removes late starts and recovers most startup quality for half a
+megabyte of waste per click. In an open long-form catalog, with about 9 bits
+of uncertainty, the same machinery helps only a little, and for the 78\% of
+startups on fast networks nothing needs to be prefetched at all. The largest
+single saving, about $5\times$ less waste at equal quality, comes from asking
+whether the network will deliver in time before prefetching anything.
+
+\paragraph{What the recommender should optimize.} Our recommender is
+calibrated over the whole catalog but under-confident at the top of its list,
+and the prefetch objective is lowest at a slightly sharper temperature than
+the one fitted on log loss (Section~\ref{sec:theory-real}). A recommender that
+feeds a prefetcher should be calibrated where the prefetcher acts: on the
+first few candidates.
+
+\paragraph{Limitations.} MovieLens ratings are a proxy for watches, and the
+slate setting is emulated by keeping the clicks that landed in the top 10
+rather than measured on a real feed. A fully observed short-video dataset
+such as KuaiRec~\cite{gao2022kuairec} would give a ground truth for the slate
+case. Clicks and networks come from different datasets and are paired at
+random, which assumes that what a viewer picks is independent of their
+network. Puffer is a single live-TV service, and its first-chunk delivery
+rate partly reflects TCP slow start. Finally, the player models only the
+first chunk, and each decision is independent: there is no shared buffer and
+no cache that persists across clicks.
+
+\paragraph{Future work.} A session-level simulator with a shared buffer and a
+persistent cache is where a learned policy could earn its place, since
+decisions would then interact. Measuring the time between decisions and
+swipes from real feed logs would pin down $\rho$ for real products, and
+calibrating the recommender on the head of its distribution is a direct next
+step for the prefetch objective.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Recommendation probabilities can decide not only whether to prefetch a
+video, but how much of it and at which encoding. The decision has a closed
+form grounded in source coding and Kelly betting, with entropy as the lower
+bound on delivery cost and KL divergence as the price of a miscalibrated
+recommender. On real recommendation data and real network traces,
+network-aware, probability-graded prefetching beats top-$k$ prefetching at
+every level of waste: by a wide margin when viewers choose from a slate, and
+by a small one in an open catalog. A learned policy selector did not improve
+on the closed-form rule. For a platform, the order of work is clear: make
+prefetching network-aware, grade it by calibrated probability, and calibrate
+the recommender where the prefetcher acts.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
