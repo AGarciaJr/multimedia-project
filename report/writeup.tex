@@ -78,7 +78,8 @@ Puffer encodes every chunk at 12 rungs. For each rung we take the median chunk s
 (40~KB per chunk, 0.16~Mbps) to 1080p (914~KB, 3.65~Mbps). The top-rung chunk size $X = 914$~KB is the unit
 in which we express budgets and waste.
 
-\textbf{Pairing} Each test click is paired with a stream drawn at random. The prefetch budget is the spare throughput
+\textbf{Pairing}\\
+Each test click is paired with a stream drawn at random. The prefetch budget is the spare throughput
 over the time left before the click,
 \begin{equation}
     B = (R - r_{\text{play}})^+ \, T_{\text{slack}},
@@ -104,7 +105,8 @@ was prefetched, the start is \emph{late}. We report four metrics per click:
 \item \emph{waste}: bytes prefetched for videos the user did not choose.
 \end{itemize}
 
-\textbf{Policies}
+
+\noindent \textbf{Policies}\\
 \begin{itemize}
 \item \emph{No prefetch}: the reference point at zero waste.
 \item \emph{Top-$k$, whole chunk} ~\cite{krishnan2016modeling}:
@@ -178,6 +180,39 @@ only acts on the first few. We return to this problem in Section~\ref{sec:theory
 where a slightly sharper temperature than the fitted one turns out to be best for prefetching.
 
 \subsection{Which regime are real sessions in?}
+
+Prefetching matters only when the network cannot already deliver good quality right after
+the click. Figure~\ref{fig:net} shows the startup throughput of the 29{,}323 
+Puffer streams against the two thresholds that matter: fetching the lowest rung 
+(40~KB, 0.32~Mbps) or the top rung (914~KB, 7.3~Mbps) within the 1~s deadline.
+
+\begin{figure}[!htb]
+\includegraphics[width=\linewidth]{fig_network.pdf}
+\caption{Startup throughput of Puffer streams (first chunk, log scale)
+against the throughput needed to fetch the lowest and the top rung within
+1~s.}\label{fig:net}
+\end{figure}
+
+\textbf{Most startups do not need help.} The distribution is bimodal.
+For 77.8\% of streams the network alone delivers the top-run first chunk within
+1~s, so prefetching cannot raise their starting quality and can at most save one
+round trip and transfer. For 12.9\% the network delivers only a lower run in time,
+and for 9.3\% not even the lowest rung arrives within 1~s. Prefetching can therfore
+improve startup for roughly one click in five, which bounds every gain reported below.
+
+\textbf{The budget is rarely the constraint.} Spare throughput over the time before
+the click covers at least 10 top-rung chunks for 98.7\% of long-form clicks
+($T_{\text{slack}} \sim U(60, 1200)$~s) and 88.9\% of short-form clicks
+($U(3, 15)$~s); it covers less than one chunk for only 1.0\% and 2.1\%. A
+prefetcher can almost always afford to fetch more than it should.
+
+\textbf{Consequences.} First, a prefetcher must know the network: bytes spent on a click whose network
+already delivers the top rung are pure waste, so ignoring $k_{\text{net}}$ is
+the most expensive mistake available. Second, because the budget seldom
+binds, the quantity that decides how much to prefetch is the price put on
+wasted bytes, not the budget itself. This is why we trace the graded policy
+mainly by its waste price $\lambda$ (Section~\ref{sec:method}).
+
 
 \subsection{The theory on real distributions}
 
