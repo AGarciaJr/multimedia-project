@@ -52,7 +52,7 @@ where $\mathrm{pop}_j$ is the item's training popularity, $T_k[i,j]$ is the
 row-normalized count of ``$j$ follows $i$ after $k$ steps'' in training sequences,
 $h_{-k}$ is the $k$-th most recent item, and items the user already watched are excluded. 
 Probabilities are $q_j \propto s_j^{1/T}$. We fit weights $w$ by grid search and the temperature
-$T$ by validation log loss, the satndard calibration step~\cite{guo2017calibration}; the fitted value is 
+$T$ by validation log loss, the standard calibration step~\cite{guo2017calibration}; the fitted value is 
 $T = 0.79$. On the test clicks the model reaches HR@10 $= 0.257$ against $0.037$ for popularity alone,
 with an expected calibration error of $0.028$. We chose a deliberately simple model so that the delivery
 results do not depend on recommender engineering: a stronger model would only sharpen $q$.
@@ -65,17 +65,17 @@ the test clicks that landed in the top 10 (25.7\% of users) and renormalize $q$
 over the slate.
 
 \subsection{Network Traces and bitrate ladder}
-textbf{Traces}\\
+\textbf{Traces}\\
 We use one day of the Puffer data release~\cite{yan2020puffer}, 1--2 November 2026:
 13.5 million chunk records, grouped into 29{,}323 streams with at least 10 chunks. For each
 stream we take the median TCP delivery rate as its steady throughput $R$ (median 60~Mbps),
-the delivery rate of its first chunk sa the startup throughput $R_{\text{click}}$ 
+the delivery rate of its first chunk as the startup throughput $R_{\text{click}}$ 
 (median 44~Mbps, but 0.37~Mbps at the 10th percentile), the median chunk size divided by the
 2.002~s chunk duration as its playback rate $r_{\text{play}}$, and its median minimum RTT (49~ms overall).
 
 \textbf{Ladder}\\
 Puffer encodes every chunk at 12 rungs. For each rung we take the median chunk size, from 240p
-(40~KB per chunk, 0.16~Mbps) to 1080p (914~KB, 3.65~Mbps). The top-run chunk size $X = 914$~KB is the unit
+(40~KB per chunk, 0.16~Mbps) to 1080p (914~KB, 3.65~Mbps). The top-rung chunk size $X = 914$~KB is the unit
 in which we express budgets and waste.
 
 \textbf{Pairing} Each test click is paired with a stream drawn at random. The prefetch budget is the spare throughput
@@ -93,8 +93,8 @@ over clicks.
 A policy chooses, for each candidate, one rung whose whole first chunk is prefetched, or nothing.
 Let $k_{\text{net}}$ be the highest rung the network alone can deliver within the deadline, that 
 is, with $\mathrm{RTT} + b_k / R_{\text{click}} \le d$. When the user clicks video $J$,
-playback starts immediately from the local chunk if one was prefetched at a run of at least $k_{\text{net}}$;
-otherwise the player fetches rung $k_{\text{net}}$. If even the lowest rung misses the dealine and nothing
+playback starts immediately from the local chunk if one was prefetched at a rung of at least $k_{\text{net}}$;
+otherwise the player fetches rung $k_{\text{net}}$. If even the lowest rung misses the deadline and nothing
 was prefetched, the start is \emph{late}. We report four metrics per click:
 \begin{itemize}
 \item \emph{QoE loss}: $\log_2(3.65~\text{Mbps} / \text{starting bitrate})$,
@@ -107,7 +107,7 @@ was prefetched, the start is \emph{late}. We report four metrics per click:
 \textbf{Policies}
 \begin{itemize}
 \item \emph{No prefetch}: the reference point at zero waste.
-\item \emph{Top-$k$, whole chunk} (prior work~\cite{krishnan2016modeling}):
+\item \emph{Top-$k$, whole chunk} ~\cite{krishnan2016modeling}:
   the top-rung first chunk of the $k$ most likely candidates, as many as the
   budget allows, for $k \in \{1, 2, 3, 5, 10\}$.
 \item \emph{Top-$k$, network-aware}: the same, except that nothing is
@@ -129,7 +129,53 @@ was prefetched, the start is \emph{late}. We report four metrics per click:
   loss, zero waste).
 \end{itemize}
 
-\section{Results}\label[sec:results]
+\section{Results}\label{sec:results}
+
+\subsection{Is the next video predictable enough?}
+Prefetching can only help if the recommender narrows down what comes next.
+Table~\ref{tab:rec} compares our model with popularity alone, ranking all
+3{,}416 movies for each of the 6{,}040 test clicks.
+
+\begin{table}[!htb]
+\caption{Next-video prediction on MovieLens-1M: full ranking over 3{,}416
+movies, 6{,}040 test clicks. HR@$K$ is the share of clicks whose next video
+is among the top $K$; NLL is the mean negative log-likelihood of the
+true next video.}\label{tab:rec}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Model & HR@1 & HR@10 & HR@20 & NLL (bits) \\
+\midrule
+Popularity only       & 0.6\% & 3.7\%  & 6.8\%  & 10.74 \\
+Markov mixture & 6.6\% & 25.7\% & 33.9\% & 9.11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\includegraphics[width=\linewidth]{fig_predictability.pdf}
+\caption{(a) Share of test clicks whose next video is among the top $K$
+candidates (observed), and the probability mass the model puts on those $K$
+(predicted). (b) Reliability of the top-1 prediction: mean predicted
+probability against observed accuracy, by decile.}\label{fig:pred}
+\end{figure}
+
+\textbf{Prediction is real but diffuse.} The model is $7\times$ better than
+popularity at HR@10 and 1.6 bits better in log loss, yet its distribution over
+the catalog still has 8.9 bits of entropy on average. One click in four lands
+in the top 10 and one in three in the top 20 (Figure~\ref{fig:pred}a). A prefetcher
+in the open catalog therefore spends most of its bytes on videos that are not watched,
+which makes the price of waste central to the rest of the paper.
+
+\textbf{The head of the distribution is under-confident.} The observed curve in
+Figure~\ref{fig:pred}a lies above the predicted mass for every $K$ up to
+100, and every point in Figure~\ref{fig:pred}b lies above the diagonal: when
+the model's top pick has a predicted probability of 11\%, it is right 17.5\%
+of the time. The expected calibration error is small in absolute terms (0.028) but
+large relative to the probabilities involved. The cause is that temperature scaling
+fits one parameter to the whole distribution over 3{,}416 items, while a prefetcher
+only acts on the first few. We return to this problem in Section~\ref{sec:theory-real},
+where a slightly sharper temperature than the fitted one turns out to be best for prefetching.
 
 \subsection{Which regime are real sessions in?}
 

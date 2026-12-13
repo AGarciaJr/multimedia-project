@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{2}
+\begin{thebibliography}{6}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -36,6 +36,16 @@
 \providecommand\natexlab[1]{#1}
 \providecommand\showeprint[2][]{arXiv:#2}
 
+\bibitem[Guo et~al\mbox{.}(2017)]%
+        {guo2017calibration}
+\bibfield{author}{\bibinfo{person}{Chuan Guo}, \bibinfo{person}{Geoff Pleiss},
+  \bibinfo{person}{Yu Sun}, {and} \bibinfo{person}{Kilian~Q. Weinberger}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{On Calibration of Modern Neural Networks}. In
+  \bibinfo{booktitle}{\emph{Proc. ICML}}. \bibinfo{pages}{1321--1330}.
+\newblock
+
+
 \bibitem[Harper and Konstan(2015)]%
         {harper2015movielens}
 \bibfield{author}{\bibinfo{person}{F.~Maxwell Harper} {and}
@@ -53,6 +63,40 @@
   \bibinfo{person}{Julian McAuley}.} \bibinfo{year}{2018}\natexlab{}.
 \newblock \showarticletitle{Self-Attentive Sequential Recommendation}. In
   \bibinfo{booktitle}{\emph{Proc. IEEE ICDM}}. \bibinfo{pages}{197--206}.
+\newblock
+
+
+\bibitem[Krishnan and Sitaraman(2016)]%
+        {krishnan2016modeling}
+\bibfield{author}{\bibinfo{person}{S.~Shunmuga Krishnan} {and}
+  \bibinfo{person}{Ramesh~K. Sitaraman}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Modeling Request Patterns in {VoD} Services with
+  Recommendation Systems}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:1609.02391}}
+  (\bibinfo{year}{2016}).
+\newblock
+
+
+\bibitem[Sinha and Zoltners(1979)]%
+        {sinha2008mckp}
+\bibfield{author}{\bibinfo{person}{Prabhakant Sinha} {and}
+  \bibinfo{person}{Andris~A. Zoltners}.} \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{The Multiple-Choice Knapsack Problem}.
+\newblock \bibinfo{journal}{\emph{Operations Research}} \bibinfo{volume}{27},
+  \bibinfo{number}{3} (\bibinfo{year}{1979}), \bibinfo{pages}{503--515}.
+\newblock
+
+
+\bibitem[Yan et~al\mbox{.}(2020)]%
+        {yan2020puffer}
+\bibfield{author}{\bibinfo{person}{Francis~Y. Yan}, \bibinfo{person}{Hudson
+  Ayers}, \bibinfo{person}{Chenzhi Zhu}, \bibinfo{person}{Sadjad Fouladi},
+  \bibinfo{person}{James Hong}, \bibinfo{person}{Keyi Zhang},
+  \bibinfo{person}{Philip Levis}, {and} \bibinfo{person}{Keith Winstein}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Learning in Situ: A Randomized Experiment in Video
+  Streaming}. In \bibinfo{booktitle}{\emph{Proc. USENIX NSDI}}.
+  \bibinfo{pages}{495--511}.
 \newblock
 
 

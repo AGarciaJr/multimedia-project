@@ -12,47 +12,53 @@ Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Warning--empty publisher in guo2017calibration
+Warning--empty address in guo2017calibration
 Warning--empty publisher in kang2018sasrec
 Warning--empty address in kang2018sasrec
-You've used 2 entries,
+Warning--no number and no volume in krishnan2016modeling
+Warning--page numbers missing in both pages and numpages fields in krishnan2016modeling
+Warning--empty publisher in yan2020puffer
+Warning--empty address in yan2020puffer
+You've used 6 entries,
             6056 wiz_defined-function locations,
-            1493 strings with 18089 characters,
-and the built_in function-call counts, 2656 in all, are:
-= -- 352
-> -- 62
+            1517 strings with 18774 characters,
+and the built_in function-call counts, 7703 in all, are:
+= -- 1012
+> -- 234
 < -- 0
-+ -- 24
-- -- 28
-* -- 155
-:= -- 244
-add.period$ -- 10
-call.type$ -- 2
-change.case$ -- 12
-chr.to.int$ -- 2
-cite$ -- 4
-duplicate$ -- 236
-empty$ -- 165
-format.name$ -- 36
-if$ -- 646
++ -- 86
+- -- 92
+* -- 504
+:= -- 723
+add.period$ -- 30
+call.type$ -- 6
+change.case$ -- 44
+chr.to.int$ -- 6
+cite$ -- 14
+duplicate$ -- 678
+empty$ -- 475
+format.name$ -- 116
+if$ -- 1904
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 9
-newline$ -- 54
-num.names$ -- 14
-pop$ -- 90
+missing$ -- 27
+newline$ -- 84
+num.names$ -- 42
+pop$ -- 279
 preamble$ -- 1
-purify$ -- 28
+purify$ -- 92
 quote$ -- 0
-skip$ -- 91
+skip$ -- 252
 stack$ -- 0
-substring$ -- 218
-swap$ -- 27
+substring$ -- 585
+swap$ -- 71
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 46
-warning$ -- 2
-while$ -- 20
+type$ -- 138
+warning$ -- 8
+while$ -- 49
 width$ -- 0
-write$ -- 75
-(There were 2 warnings)
+write$ -- 148
+(There were 8 warnings)
