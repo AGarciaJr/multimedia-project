@@ -1,0 +1,33 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs}     % clean table rules
+\usepackage{amsmath}      % equations
+\usepackage{subcaption}   % sub-figures
+\settopmatter{printacmref=false}                 % no ACM reference box
+\renewcommand\footnotetextcopyrightpermission[1]{} % no copyright footnote
+\pagestyle{plain}
+
+\graphicspath{{../out/figures/}}
+
+\begin{document}
+
+\title{Recommendation-Based Encoding:
+ Can Recommender Probabilities Decide What Video to Prefetch, 
+ and at What Bitrate?}
+
+\author{Alejandro Garcia Jr}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Experimental Method}\label{sec:method}
+% Code: rbe/recommender.py, rbe/data.py, rbe/traces.py, rbe/sim.py,
+% rbe/ladder_policies.py. Numbers: results.json "recommender", "ladder", "traces".
+
+We pair real next-video prediction with real network conditions: every
+held-out click from a recommendation dataset is matched with a stream from a
+production video service, a policy decides what to prefetch before the click,
+and the result is scored on the video the user actually chose.
+
+% \bibliographystyle{ACM-Reference-Format}
+% \bibliography{refs}
+\end{document}
