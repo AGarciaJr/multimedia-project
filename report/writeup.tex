@@ -16,12 +16,18 @@
 
 \author{Alejandro Garcia Jr}
 
+\begin{abstract}
+\end{abstract}
+
 \maketitle
 
-% ---------------------------------------------------------------------------
+\section{Introduction}
+
+\section{Background and Related Work}
+
+\section{Model and Theory}\label{sec:theory}
+
 \section{Experimental Method}\label{sec:method}
-% Code: rbe/recommender.py, rbe/data.py, rbe/traces.py, rbe/sim.py,
-% rbe/ladder_policies.py. Numbers: results.json "recommender", "ladder", "traces".
 
 We pair real next-video prediction with real network conditions: every
 held-out click from a recommendation dataset is matched with a stream from a
@@ -29,7 +35,114 @@ production video service, a policy decides what to prefetch before the click,
 and the result is scored on the video the user actually chose.
 
 \subsection{Recommendation data and model}
+\textbf{Data}\\
+We use MovieLens-1M~\cite{harper2015movielens} in the chronologically ordered
+per-user form prepared for SASRec~\cite{kang2018sasrec}: 6{,}040 users,
+3{,}416 movies and 165 interactions per user on average. Each rating is treated
+as a watch, a common proxy for long-form video on demand. Evaluation is 
+leave-one-out: each user's last item is the test click, the second-to-last is 
+the validation target, and everything earlier is training.
 
-% \bibliographystyle{ACM-Reference-Format}
-% \bibliography{refs}
+\textbf{Model}\\
+A smoothed Markov mixture of order five. The score of item $j$ after history $h$ is 
+\begin{equation}
+    s_j(h) = w_0\,\mathrm{pop}_j + \sum_{k=1}^{5} w_k\, T_k[h_{-k}, j],
+\end{equation}
+where $\mathrm{pop}_j$ is the item's training popularity, $T_k[i,j]$ is the
+row-normalized count of ``$j$ follows $i$ after $k$ steps'' in training sequences,
+$h_{-k}$ is the $k$-th most recent item, and items the user already watched are excluded. 
+Probabilities are $q_j \propto s_j^{1/T}$. We fit weights $w$ by grid search and the temperature
+$T$ by validation log loss, the satndard calibration step~\cite{guo2017calibration}; the fitted value is 
+$T = 0.79$. On the test clicks the model reaches HR@10 $= 0.257$ against $0.037$ for popularity alone,
+with an expected calibration error of $0.028$. We chose a deliberately simple model so that the delivery
+results do not depend on recommender engineering: a stronger model would only sharpen $q$.
+
+\textbf{Two Settings}\\
+In the \emph{open catalog} setting the prefetcher considers the top $K = 20$ of 3{,}416 candidates,
+as in long-form ``up next'' prediction. In the \emph{slate click} setting the viewer picks from a shown
+slate of $K = 10$ recommendations, as in a feed or carousel. We emulate it with
+the test clicks that landed in the top 10 (25.7\% of users) and renormalize $q$
+over the slate.
+
+\subsection{Network Traces and bitrate ladder}
+textbf{Traces}\\
+We use one day of the Puffer data release~\cite{yan2020puffer}, 1--2 November 2026:
+13.5 million chunk records, grouped into 29{,}323 streams with at least 10 chunks. For each
+stream we take the median TCP delivery rate as its steady throughput $R$ (median 60~Mbps),
+the delivery rate of its first chunk sa the startup throughput $R_{\text{click}}$ 
+(median 44~Mbps, but 0.37~Mbps at the 10th percentile), the median chunk size divided by the
+2.002~s chunk duration as its playback rate $r_{\text{play}}$, and its median minimum RTT (49~ms overall).
+
+\textbf{Ladder}\\
+Puffer encodes every chunk at 12 rungs. For each rung we take the median chunk size, from 240p
+(40~KB per chunk, 0.16~Mbps) to 1080p (914~KB, 3.65~Mbps). The top-run chunk size $X = 914$~KB is the unit
+in which we express budgets and waste.
+
+\textbf{Pairing} Each test click is paired with a stream drawn at random. The prefetch budget is the spare throughput
+over the time left before the click,
+\begin{equation}
+    B = (R - r_{\text{play}})^+ \, T_{\text{slack}},
+\end{equation}
+with $T_{\text{slack}} \sim U(60, 1200)$~s in the open catalog and
+$U(3, 15)$~s for slates. The startup deadline is $d = 1$~s. We repeat the
+pairing with 3 random seeds and report means with 95\% confidence intervals
+over clicks.
+
+\subsection{Player and Policies}
+\textbf{Player}\\
+A policy chooses, for each candidate, one rung whose whole first chunk is prefetched, or nothing.
+Let $k_{\text{net}}$ be the highest rung the network alone can deliver within the deadline, that 
+is, with $\mathrm{RTT} + b_k / R_{\text{click}} \le d$. When the user clicks video $J$,
+playback starts immediately from the local chunk if one was prefetched at a run of at least $k_{\text{net}}$;
+otherwise the player fetches rung $k_{\text{net}}$. If even the lowest rung misses the dealine and nothing
+was prefetched, the start is \emph{late}. We report four metrics per click:
+\begin{itemize}
+\item \emph{QoE loss}: $\log_2(3.65~\text{Mbps} / \text{starting bitrate})$,
+  plus one bit for a late start (as costly as halving the bitrate);
+\item \emph{late starts}: the share of clicks that start after $d$;
+\item \emph{startup delay} in seconds;
+\item \emph{waste}: bytes prefetched for videos the user did not choose.
+\end{itemize}
+
+\textbf{Policies}
+\begin{itemize}
+\item \emph{No prefetch}: the reference point at zero waste.
+\item \emph{Top-$k$, whole chunk} (prior work~\cite{krishnan2016modeling}):
+  the top-rung first chunk of the $k$ most likely candidates, as many as the
+  budget allows, for $k \in \{1, 2, 3, 5, 10\}$.
+\item \emph{Top-$k$, network-aware}: the same, except that nothing is
+  prefetched when the network already delivers the top rung in time. It uses
+  the network but not the probabilities.
+\item \emph{Graded rungs} (RBE): the discrete form of water-filling
+  (Section~\ref{sec:theory}). Prefetching rung $k$ of candidate $i$ is worth
+  $q_i\,(\log_2 b_k - \log_2 b_{k_{\text{net}}})^+$ bits, a concave staircase
+  in bytes. A greedy loop repeatedly takes the (candidate, rung) upgrade with
+  the largest net value per extra byte, where the net value subtracts a waste
+  price $\lambda\,(1 - q_i)\,\Delta b / X$, and stops when the budget is spent
+  or no upgrade has positive net value. This is the standard greedy for the
+  multiple-choice knapsack problem~\cite{sinha2008mckp}. We trace its frontier
+  in two ways: a budget cap $B \in \{0.25, 0.5, 1, 2, 3, 5, 10\}\,X$ with
+  $\lambda = 0$ (\emph{graded B}), or a waste price
+  $\lambda \in \{3, 1, 0.5, 0.3, 0.2, 0.1, 0.05, 0.02\}$ with the trace
+  budget (\emph{graded $\lambda$}).
+\item \emph{Oracle}: knows $J$ and prefetches only its top-rung chunk (zero
+  loss, zero waste).
+\end{itemize}
+
+\section{Results}\label[sec:results]
+
+\subsection{Which regime are real sessions in?}
+
+\subsection{The theory on real distributions}
+
+\subsection{Is it useful? QoE against waste}
+
+\subsection{Does a learned policy help?}
+
+\section{Discussion}
+
+\section{Conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
 \end{document}
