@@ -27,10 +27,19 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces (a) Share of test clicks whose next video is among the top $K$ candidates (observed), and the probability mass the model puts on those $K$ (predicted). (b) Reliability of the top-1 prediction: mean predicted probability against observed accuracy, by decile.}}{2}{figure.caption.4}\protected@file@percent }
 \newlabel{fig:pred}{{1}{2}{(a) Share of test clicks whose next video is among the top $K$ candidates (observed), and the probability mass the model puts on those $K$ (predicted). (b) Reliability of the top-1 prediction: mean predicted probability against observed accuracy, by decile}{figure.caption.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Which regime are real sessions in?}{2}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:regime}{{5.2}{2}{Which regime are real sessions in?}{subsection.5.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Startup throughput of Puffer streams (first chunk, log scale) against the throughput needed to fetch the lowest and the top rung within 1\nonbreakingspace s.}}{2}{figure.caption.5}\protected@file@percent }
 \newlabel{fig:net}{{2}{2}{Startup throughput of Puffer streams (first chunk, log scale) against the throughput needed to fetch the lowest and the top rung within 1~s}{figure.caption.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3}The theory on real distributions}{2}{subsection.5.3}\protected@file@percent }
 \newlabel{sec:theory-real}{{5.3}{2}{The theory on real distributions}{subsection.5.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces (a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data.}}{3}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:theory}{{3}{3}{(a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Is it useful? QoE against waste}{3}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Does a learned policy help?}{3}{subsection.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces QoE loss (top) and late starts (bottom) against wasted bytes per click, for the open catalog (left) and slate click (right) settings. Each curve sweeps one policy family over its knob: $k$ for top-$k$, the budget cap for graded B, the waste price $\lambda $ for graded. The grey point is no prefetching; the oracle sits at zero on both axes. The x-axis is linear below 0.05\nonbreakingspace MB and logarithmic above.}}{4}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:frontier}{{4}{4}{QoE loss (top) and late starts (bottom) against wasted bytes per click, for the open catalog (left) and slate click (right) settings. Each curve sweeps one policy family over its knob: $k$ for top-$k$, the budget cap for graded B, the waste price $\lambda $ for graded. The grey point is no prefetching; the oracle sits at zero on both axes. The x-axis is linear below 0.05~MB and logarithmic above}{figure.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Matched waste: each family's frontier read at 0.2, 0.5 and 1.0\nonbreakingspace MB of waste per click (linear interpolation from the no-prefetch point). Each cell is QoE loss in bits / late starts. Lower is better.}}{4}{table.caption.8}\protected@file@percent }
+\newlabel{tab:matched}{{2}{4}{Matched waste: each family's frontier read at 0.2, 0.5 and 1.0~MB of waste per click (linear interpolation from the no-prefetch point). Each cell is QoE loss in bits / late starts. Lower is better}{table.caption.8}{}}
 \bibstyle{ACM-Reference-Format}
 \bibdata{refs}
 \bibcite{guo2017calibration}{{1}{2017}{{Guo et~al\mbox  {.}}}{{}}}
@@ -46,12 +55,10 @@
 \newlabel{tocindent3}{0pt}
 \newlabel{tocindent4}{0pt}
 \newlabel{tocindent5}{0pt}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces (a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data.}}{3}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:theory}{{3}{3}{(a) Excess expected cost over water-filling of proportional allocation and top-$r$ greedy, averaged over 400 real 20-candidate distributions with budget $B = 3X$, as a function of $\rho = a/B$. (b) QoE loss plus $\lambda \cdot $waste ($\lambda = 0.1$) of the graded policy on 2{,}000 real clicks when the recommender is re-tempered to temperature $T$; the dashed line marks the temperature fitted on validation data}{figure.caption.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Is it useful? QoE against waste}{3}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Does a learned policy help?}{3}{subsection.5.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{3}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{3}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{3}{section*.8}\protected@file@percent }
-\newlabel{TotPages}{{3}{3}{}{page.3}{}}
-\gdef \@abspage@last{3}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Learned policy selection: QoE loss plus $0.1$ bits per wasted top-rung chunk on the held-out half of the clicks. Lower is better.}}{5}{table.caption.9}\protected@file@percent }
+\newlabel{tab:bandit}{{3}{5}{Learned policy selection: QoE loss plus $0.1$ bits per wasted top-rung chunk on the held-out half of the clicks. Lower is better}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{5}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{5}{section*.11}\protected@file@percent }
+\newlabel{TotPages}{{5}{5}{}{page.5}{}}
+\gdef \@abspage@last{5}

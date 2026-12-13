@@ -179,7 +179,7 @@ fits one parameter to the whole distribution over 3{,}416 items, while a prefetc
 only acts on the first few. We return to this problem in Section~\ref{sec:theory-real},
 where a slightly sharper temperature than the fitted one turns out to be best for prefetching.
 
-\subsection{Which regime are real sessions in?}
+\subsection{Which regime are real sessions in?}\label{sec:regime}
 
 Prefetching matters only when the network cannot already deliver good quality right after
 the click. Figure~\ref{fig:net} shows the startup throughput of the 29{,}323 
@@ -194,9 +194,9 @@ against the throughput needed to fetch the lowest and the top rung within
 \end{figure}
 
 \textbf{Most startups do not need help.} The distribution is bimodal.
-For 77.8\% of streams the network alone delivers the top-run first chunk within
+For 77.8\% of streams the network alone delivers the top-rung first chunk within
 1~s, so prefetching cannot raise their starting quality and can at most save one
-round trip and transfer. For 12.9\% the network delivers only a lower run in time,
+round trip and transfer. For 12.9\% the network delivers only a lower rung in time,
 and for 9.3\% not even the lowest rung arrives within 1~s. Prefetching can therfore
 improve startup for roughly one click in five, which bounds every gain reported below.
 
@@ -273,7 +273,139 @@ distribution the prefetcher actually uses.
 
 \subsection{Is it useful? QoE against waste}
 
+Every policy trades wasted bytes for startup quality, so we compare them as frontiers.
+Figure~\ref{fig:frontier} plots each family's QoE loss and
+late-start rate against the bytes it wastes per click, in both settings.
+Table~\ref{tab:matched} reads every frontier at the same waste. With 18{,}120
+clicks in the open catalog and 4{,}662 in the slate setting (3 seeds), the
+95\% confidence interval on a single point's QoE loss is about $\pm 0.02$ bits
+in the open catalog and $\pm 0.02$ to $0.05$ bits for slates; because every
+policy is scored on the same clicks and networks, differences between
+policies are measured more precisely than that.
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_frontier.pdf}
+\caption{QoE loss (top) and late starts (bottom) against wasted bytes per
+click, for the open catalog (left) and slate click (right) settings. Each
+curve sweeps one policy family over its knob: $k$ for top-$k$, the budget
+cap for graded B, the waste price $\lambda$ for graded. The grey point is no
+prefetching; the oracle sits at zero on both axes. The x-axis is linear
+below 0.05~MB and logarithmic above.}\label{fig:frontier}
+\end{figure*}
+
+\begin{table*}[!htb]
+\caption{Matched waste: each family's frontier read at 0.2, 0.5 and 1.0~MB
+of waste per click (linear interpolation from the no-prefetch point). Each
+cell is QoE loss in bits / late starts. Lower is better.}\label{tab:matched}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Setting & Waste & Top-$k$, whole chunk & Top-$k$, network-aware & Graded B & Graded $\lambda$ \\
+\midrule
+Open catalog  & none   & \multicolumn{4}{c}{0.83 / 9.1\% (no prefetch)} \\
+              & 0.2~MB & 0.82 / 9.0\% & 0.78 / 8.5\% & 0.74 / 6.8\% & \textbf{0.73 / 6.4\%} \\
+              & 0.5~MB & 0.80 / 8.8\% & 0.73 / 8.0\% & 0.69 / 6.1\% & \textbf{0.68 / 6.0\%} \\
+              & 1.0~MB & 0.77 / 8.5\% & 0.68 / 7.4\% & 0.65 / 6.0\% & \textbf{0.63 / 6.0\%} \\
+\midrule
+Slate click   & none   & \multicolumn{4}{c}{0.83 / 9.4\% (no prefetch)} \\
+              & 0.2~MB & 0.77 / 8.8\% & 0.60 / 6.8\% & 0.48 / 0.9\% & \textbf{0.44 / 0.7\%} \\
+              & 0.5~MB & 0.69 / 7.9\% & 0.42 / 4.7\% & 0.29 / 0.5\% & \textbf{0.27 / 0.5\%} \\
+              & 1.0~MB & 0.60 / 6.8\% & 0.24 / 2.6\% & 0.16 / 0.5\% & \textbf{0.14 / 0.5\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Finding 1: network awareness removes most of the waste.} Top-$k$ and
+network-aware top-$k$ prefetch the same chunks whenever prefetching can help,
+so they reach the same QoE loss and late-start rate for each $k$. The difference
+is that the aware version skips the 78\% of clicks whose network already 
+delivers the top rung in time (Section~\ref{sec:regime}). That cuts waste by a
+factor of about five: from 0.85 to 0.18~MB per click for top-1 in the open
+catalog, and from 0.66 to 0.14~MB in the slate setting. In Figure~\ref{fig:frontier} this moves the whole top-$k$ curve to the left
+without changing its height. This gain uses only the network, not the
+probabilities, and any prefetcher should take it first.
+
+\textbf{Finding 2: grading the rung by probability improves quality and nearly 
+eliminates late starts.} At every waste level in Table~\ref{tab:matched}, both graded policies beat network-aware top-$k$ on
+QoE loss and on late starts. The effect on late starts is the larger one. A whole
+top-rung chunk costs 914~KB, so top-$k$ can protect only a few
+candidates; the graded policy can instead buy a lower, much cheaper rung (the
+lowest is 40~KB) for several candidates when the network is weak, and a
+low-rung chunk that is already local is enough to start on time. In
+the slate setting at 0.5~MB of waste per click, graded prefetching cuts late
+starts from 9.4\% to 0.5\% and QoE loss from 0.83 to 0.27 bits, against
+7.9\% and 0.69 bits for top-$k$ and 4.7\% and 0.42 bits for network-aware
+top-$k$ at the same waste. It also lowers the mean startup delay from 0.48~s
+to 0.26~s. Sweeping the waste price $\lambda$ is slightly better than
+sweeping a budget cap, because $\lambda$ lets each click spend according to
+its own probabilities and network instead of a fixed amount.
+
+\textbf{In the open catalog the gains are real but small.} At 0.5~MB the
+graded policy lowers QoE loss from 0.83 to 0.68 bits and late starts from
+9.1\% to 6.0\%, against 0.73 bits and 8.0\% for network-aware top-$k$. Late
+starts then stop falling: 6.0\% is a floor that no policy in our menu can
+pass at any waste. It is set by the clicks that combine a network delivering
+nothing in time (9.3\% of streams) with a next video outside the top 20
+candidates (66\% of clicks); $9.3\% \times 66\% \approx 6.1\%$. Those clicks
+can only be helped by a better recommender, not by a better allocation. In
+the slate setting the chosen video is always a candidate, so the floor drops
+to 0.5\%, reached by the graded policies at about 0.3~MB of waste.
+
+\textbf{Where RBE helps.} Putting the network regimes
+(Section~\ref{sec:regime}) together with these frontiers, the value of graded
+prefetching is concentrated in the clicks it can affect: slow or unreliable
+startups, and choices among a small, visible set of items. That matches
+feeds, carousels and autoplay rows better than open-ended long-form browsing.
+
+
 \subsection{Does a learned policy help?}
+
+The graded policy is a fixed rule. A natural alternative is to learn, from
+experience, which prefetch policy to use for each click. We test this with a
+contextual bandit that chooses among eight policies: no prefetch, top-1,
+top-3, top-10, and graded with $\lambda \in \{1, 0.3, 0.1, 0.03\}$. Its reward
+is the negative of QoE loss plus a waste charge of $\lambda_0 = 0.1$ bits per
+wasted top-rung chunk, the same objective as Figure~\ref{fig:theory}b. The
+context combines four bins of the top-1 probability with four bins of the
+network rung $k_{\text{net}}$, giving 16 contexts. The bandit learns by
+$\varepsilon$-greedy exploration ($\varepsilon = 0.2$, three passes) on a
+random half of the clicks and is scored by its greedy choice on the other
+half: 3{,}020 clicks in the open catalog and 777 in the slate setting.
+
+\begin{table}[t]
+\caption{Learned policy selection: QoE loss plus $0.1$ bits per wasted
+top-rung chunk on the held-out half of the clicks. Lower is
+better.}\label{tab:bandit}
+\small
+\begin{tabular}{lcc}
+\toprule
+Policy & Open catalog & Slate click \\
+\midrule
+No prefetch                        & 0.776 & 0.867 \\
+Best top-$k$ (top-3 / top-10)      & 0.733 & 0.284 \\
+Graded, $\lambda = 0.1$            & \textbf{0.682} & \textbf{0.255} \\
+Bandit (learned selector)          & 0.723 & 0.272 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The learned selector does not beat the closed-form rule.}
+Table~\ref{tab:bandit} shows that the bandit improves on no prefetching and
+on the best top-$k$ policy, but in both settings it is worse than simply
+always using the graded policy with $\lambda = 0.1$: by 0.041 bits (6\%) in
+the open catalog and 0.018 bits (7\%) for slates. The graded policy with
+$\lambda = 0.1$ is also the best single policy in hindsight in both settings.
+
+This result should be read with its limits in mind. The graded policy with
+$\lambda = \lambda_0$ is the closed-form optimizer of exactly the objective
+the bandit is scored on, so it is the natural winner; the question is whether
+learning finds anything it misses. It does not. The graded rule already
+adapts to each click's probabilities and network, so dividing clicks into 16
+coarse contexts adds no information it lacks, and exploration only adds
+noise. A richer learner could do better, but the result supports the main
+message: once the recommender is calibrated, the allocation itself does not
+need to be learned.
 
 \section{Discussion}
 

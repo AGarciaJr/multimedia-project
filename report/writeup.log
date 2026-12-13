@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  12 DEC 2026 22:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  12 DEC 2026 23:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1111,23 +1111,42 @@ Package pdftex.def Info: ../out/figures/fig_theory_real.pdf  used on input line
 Class acmart Warning: A possible image without description on input line 231.
 
 
-LaTeX Warning: Reference `sec:regime' on page 2 undefined on input line 250.
-
-
 
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 9.0pt on input line 252.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 7.0pt on input line 252.
 [2.2 <../out/figures/fig_predictability.pdf> <../out/figures/fig_network.pdf>]
-(./writeup.bbl
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 7.0pt on input line 45.
+
+<../out/figures/fig_frontier.pdf, id=161, 515.59851pt x 414.27336pt>
+File: ../out/figures/fig_frontier.pdf Graphic file (type pdf)
+<use ../out/figures/fig_frontier.pdf>
+Package pdftex.def Info: ../out/figures/fig_frontier.pdf  used on input line 28
+8.
+(pdftex.def)             Requested size: 430.35384pt x 345.78113pt.
+
+Class acmart Warning: A possible image without description on input line 295.
+
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
+(Font)              scaled to size 8.0pt on input line 307.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
+[3.3 <../out/figures/fig_theory_real.pdf>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[4.4 <../out/figures/fig_frontier.pdf>] (./writeup.bbl
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 7.0pt on input line 45.
 )
 
 Class acmart Warning: Some images may lack descriptions.
@@ -1135,32 +1154,27 @@ Class acmart Warning: Some images may lack descriptions.
 
 
 
-Package balance Warning: You have called \balance in second column
-(balance)                Columns might not be balanced.
 
 (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
 (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/se-utf8.def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [3.3 <../out/figures/fig_theory_real.pdf>] (./writeup.aux)
+) [5.5]
+(./writeup.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `writeup.out' has not changed.
-(rerunfilecheck)             Checksum: A5EDFF4D222FADA3BBE40F26C6DC5263;3047.
+(rerunfilecheck)             Checksum: B3A9ECCC8100C356CBD727AEF5EC650B;3048.
  ) 
 Here is how much of TeX's memory you used:
- 21252 strings out of 473190
- 343666 string characters out of 5715801
- 813915 words of memory out of 5000000
- 43598 multiletter control sequences out of 15000+600000
- 706541 words of font info for 346 fonts, out of 8000000 for 9000
+ 21329 strings out of 473190
+ 345548 string characters out of 5715801
+ 813289 words of memory out of 5000000
+ 43616 multiletter control sequences out of 15000+600000
+ 717809 words of font info for 383 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
  90i,12n,131p,1000b,633s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.
@@ -1176,10 +1190,10 @@ ublic/newtx/NewTXMI.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/
 newtx/NewTXMI7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx
 /txexs.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txmiaX.
 pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
-Output written on writeup.pdf (3 pages, 487255 bytes).
+Output written on writeup.pdf (5 pages, 526085 bytes).
 PDF statistics:
- 253 PDF objects out of 1000 (max. 8388607)
- 193 compressed objects within 2 object streams
- 35 named destinations out of 1000 (max. 500000)
- 71848 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 309 PDF objects out of 1000 (max. 8388607)
+ 223 compressed objects within 3 object streams
+ 40 named destinations out of 1000 (max. 500000)
+ 77997 words of extra memory for PDF output out of 89155 (max. 10000000)
 
