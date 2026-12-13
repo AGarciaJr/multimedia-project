@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  12 DEC 2026 19:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  12 DEC 2026 19:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -979,7 +979,7 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 
 
 
-Overfull \vbox (1.4495pt too high) has occurred while \output is active []
+Overfull \vbox (1.499pt too high) has occurred while \output is active []
 
 
 (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
@@ -997,25 +997,35 @@ r/local/texlive/2025/texmf-dist/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-Package rerunfilecheck Info: File `writeup.out' has not changed.
-(rerunfilecheck)             Checksum: 83EF0D7BC010E36B4E4C85CC857CF082;154.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `writeup.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `writeup.out':
+(rerunfilecheck)             Before: 83EF0D7BC010E36B4E4C85CC857CF082;154
+(rerunfilecheck)             After:  7895E6000B32BFE0553DCE913A2D7A1C;388.
  ) 
 Here is how much of TeX's memory you used:
- 20633 strings out of 473190
- 329303 string characters out of 5715801
- 775104 words of memory out of 5000000
+ 20634 strings out of 473190
+ 329317 string characters out of 5715801
+ 777231 words of memory out of 5000000
  43350 multiletter control sequences out of 15000+600000
  618688 words of font info for 97 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 90i,11n,131p,1004b,616s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,131p,1004b,614s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinBiolinumT
 B.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinLiber
 tineT.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/libertine/LinL
 ibertineTB.pfb>
-Output written on writeup.pdf (1 page, 232171 bytes).
+Output written on writeup.pdf (1 page, 232817 bytes).
 PDF statistics:
- 40 PDF objects out of 1000 (max. 8388607)
- 26 compressed objects within 1 object stream
- 3 named destinations out of 1000 (max. 500000)
+ 41 PDF objects out of 1000 (max. 8388607)
+ 27 compressed objects within 1 object stream
+ 4 named destinations out of 1000 (max. 500000)
  24601 words of extra memory for PDF output out of 24883 (max. 10000000)
 
