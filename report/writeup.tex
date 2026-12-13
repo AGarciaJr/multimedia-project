@@ -43,7 +43,7 @@ as a watch, a common proxy for long-form video on demand. Evaluation is
 leave-one-out: each user's last item is the test click, the second-to-last is 
 the validation target, and everything earlier is training.
 
-\textbf{Model}\\
+\noindent \textbf{Model}\\
 A smoothed Markov mixture of order five. The score of item $j$ after history $h$ is 
 \begin{equation}
     s_j(h) = w_0\,\mathrm{pop}_j + \sum_{k=1}^{5} w_k\, T_k[h_{-k}, j],
@@ -65,7 +65,7 @@ the test clicks that landed in the top 10 (25.7\% of users) and renormalize $q$
 over the slate.
 
 \subsection{Network Traces and bitrate ladder}
-\textbf{Traces}\\
+\noindent \textbf{Traces}\\
 We use one day of the Puffer data release~\cite{yan2020puffer}, 1--2 November 2026:
 13.5 million chunk records, grouped into 29{,}323 streams with at least 10 chunks. For each
 stream we take the median TCP delivery rate as its steady throughput $R$ (median 60~Mbps),
@@ -214,7 +214,62 @@ wasted bytes, not the budget itself. This is why we trace the graded policy
 mainly by its waste price $\lambda$ (Section~\ref{sec:method}).
 
 
-\subsection{The theory on real distributions}
+\subsection{The theory on real distributions}\label{sec:theory-real}
+
+We now test the continuous model of Section~\ref{sec:theory} on the
+recommender's real output. Figure~\ref{fig:theory} has two parts.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{fig_theory_real.pdf}
+\caption{(a) Excess expected cost over water-filling of proportional
+allocation and top-$r$ greedy, averaged over 400 real 20-candidate
+distributions with budget $B = 3X$, as a function of $\rho = a/B$.
+(b) QoE loss plus $\lambda\cdot$waste ($\lambda = 0.1$) of the graded policy
+on 2{,}000 real clicks when the recommender is re-tempered to temperature
+$T$; the dashed line marks the temperature fitted on validation data.}
+\label{fig:theory}
+\end{figure}
+
+\textbf{Which allocation is optimal depends on $\rho$.}
+Figure~\ref{fig:theory}a takes 400 test users, keeps each one's top 20
+candidates renormalized, fixes the budget at $B = 3X$, and sweeps the startup
+floor $a$, so that $\rho = a/B$ runs from $10^{-3}$ to $1$. Water-filling is
+optimal by construction; the plot shows how much the two simple rules lose
+against it. When the network delivers almost nothing after the click
+($\rho \le 0.003$), proportional allocation $x = Bq$ is within $10^{-3}$ bits
+of optimal, while top-$r$ greedy, which spends the whole budget on the few most
+likely candidates, loses 2 to 3 bits. As the floor grows, proportional
+allocation wastes bytes on candidates the network would have served anyway,
+and top-$r$ catches up. The two curves cross at $\rho^\star \approx 0.1$;
+beyond it top-$r$ is the better simple rule, and above $\rho \approx 0.3$ both
+are optimal because the budget covers every candidate that needs bytes.
+Neither rule is good everywhere: proportional allocation loses up to
+0.05 bits near the crossover and top-$r$ loses up to 3.1 bits at small $\rho$.
+Only water-filling, which the graded policy implements on the ladder, adapts
+to $\rho$ click by click. Because the network regimes of
+Section~\ref{sec:regime} put real clicks at very different values of $\rho$,
+this adaptivity is what matters in practice.
+
+\textbf{A miscalibrated recommender costs QoE.} Figure~\ref{fig:theory}b
+keeps the ranking fixed and changes only the confidence: it re-tempers the
+raw scores ($T < 1$ sharpens $q$, $T > 1$ flattens it), runs the graded policy
+with $\lambda = 0.1$ on 2{,}000 real clicks paired with the same networks, and
+reports QoE loss plus the waste charge. The cost rises steeply on the flat
+side. At $T = 3$ the probabilities are so spread out that no upgrade is worth
+its waste price, the policy prefetches nothing, and the cost is 0.81 bits,
+13\% more than with the fitted recommender (0.72 bits). On the sharp side the
+policy over-commits to the top few candidates: at $T = 0.4$ it wastes 0.97~MB
+per click, against 0.41~MB at the fitted temperature. Calibration, and not
+just ranking, is what the delivery system consumes.
+
+The minimum is not exactly at the fitted temperature. The fitted
+$T = 0.79$ minimizes log loss over the whole catalog (9.11 bits), but the
+prefetch objective is lowest at $T = 0.7$ (0.711 against 0.716 bits). This
+is the under-confident head seen in Section~\ref{sec:results}
+(Figure~\ref{fig:pred}b): a prefetcher acts only on the top candidates, and
+there a slightly sharper distribution is closer to the truth. The difference
+is small, but it suggests calibrating the recommender on the part of the
+distribution the prefetcher actually uses.
 
 \subsection{Is it useful? QoE against waste}
 
